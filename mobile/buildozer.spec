@@ -11,7 +11,7 @@ source.exclude_patterns = bin/*,.buildozer/*,__pycache__/*,*.pyc,tests/*,tools/*
 
 version = 1.0.0
 
-requirements = python3,kivy==2.3.0,kivymd==1.1.1,pillow==9.5.0,plyer==2.1.0,pygments
+requirements = python3,kivy==2.3.1,kivymd==1.1.1,pillow==11.3.0,plyer==2.1.0,pygments
 
 orientation = portrait
 fullscreen = 0
@@ -33,6 +33,8 @@ android.allow_backup = True
 android.debug_artifact = exifframemaker-debug.apk
 android.release_artifact = exifframemaker-release.apk
 android.logcat_filters = *:S python:D
+p4a.branch = master
+p4a.commit = 58d21141f17c889bf8585f5665921d72028f8831
 
 [buildozer]
 

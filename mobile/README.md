@@ -58,8 +58,8 @@ pytest -q tests
 ```
 
 The five tests cover EXIF parsing, frame rendering, downscaling limits, preview
-generation, filename sanitization/collisions, and image scanning. They are also
-run by GitHub Actions with the same Pillow version used by Buildozer.
+generation, filename sanitization/collisions, and image scanning. GitHub Actions
+runs them against both the minimum supported Pillow and the Android build version.
 
 ## Build locally with Buildozer
 

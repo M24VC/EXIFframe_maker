@@ -87,5 +87,5 @@ a new logo there and rebuild the APK to include it.
 ## Requirements
 
 - Desktop: Windows 10/11; Python 3.10 when building from source.
-- Mobile development: Python 3.10, Kivy 2.3, KivyMD 1.1.1.
+- Mobile development: Python 3.10, Kivy 2.3.1, KivyMD 1.1.1, Pillow 11.3.
 - Android packaging: Buildozer on Linux/WSL2, or the included GitHub workflow.

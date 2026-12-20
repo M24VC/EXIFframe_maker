@@ -31,6 +31,8 @@
 - 補上核心單元測試與 GitHub Actions 工作流程。
 - 加入 Buildozer 1.6 preview build-tools 問題的 API 34 SDK 預安裝修正。
 - APK 首版聚焦 `arm64-v8a`，避開 Python 3.14 在舊 32-bit API 的相容性問題。
+- 固定 Buildozer／Cython／Kivy／Pillow／python-for-android 建置鏈，避開
+  Buildozer 1.6 與 Python 3.14 的 Cython 相容性問題。
 - 產生 512×512 App 圖示與 1080×1920 啟動畫面。
 
 ## 版本定位
