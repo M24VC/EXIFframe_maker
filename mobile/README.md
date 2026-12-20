@@ -64,7 +64,8 @@ run by GitHub Actions with the same Pillow version used by Buildozer.
 ## Build locally with Buildozer
 
 Buildozer requires Linux or WSL2. The GitHub workflow is the easiest supported
-route on Windows.
+route on Windows. The workflow uses the system `ant` package so Buildozer does
+not need to download the retired Apache Ant archive.
 
 ```bash
 cd mobile

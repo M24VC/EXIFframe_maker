@@ -27,6 +27,7 @@ android.minapi = 23
 android.archs = arm64-v8a, armeabi-v7a
 android.accept_sdk_license = True
 android.skip_update = True
+android.ant_path = /usr
 android.allow_backup = True
 android.debug_artifact = exifframemaker-debug.apk
 android.release_artifact = exifframemaker-release.apk

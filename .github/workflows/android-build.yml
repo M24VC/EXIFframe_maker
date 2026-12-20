@@ -33,7 +33,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y \
-            autoconf automake cmake libffi-dev libssl-dev libtool \
+            ant autoconf automake cmake libffi-dev libssl-dev libtool \
             libncurses5-dev libncursesw5-dev libtinfo5 openjdk-17-jdk \
             patch pkg-config python3-dev unzip zip zlib1g-dev
 
