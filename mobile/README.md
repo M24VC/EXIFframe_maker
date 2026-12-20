@@ -69,7 +69,8 @@ not need to download the retired Apache Ant archive.
 
 ```bash
 cd mobile
-python -m pip install buildozer cython
+python -m pip install "git+https://github.com/kivy/buildozer.git" "cython==3.0.12"
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
 bash tools/prepare_android_sdk.sh
 buildozer -v android debug
 ```

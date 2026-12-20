@@ -38,7 +38,8 @@ sudo apt update
 sudo apt install -y git zip unzip openjdk-17-jdk autoconf automake libtool \
   pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 \
   cmake libffi-dev libssl-dev python3-pip
-python3 -m pip install buildozer cython
+python3 -m pip install "git+https://github.com/kivy/buildozer.git" "cython==3.0.12"
+export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
 cd /mnt/d/AI/EXIFframe_maker/mobile
 bash tools/prepare_android_sdk.sh
 buildozer -v android debug

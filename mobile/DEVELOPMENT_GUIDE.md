@@ -64,6 +64,8 @@ Pygments
 CI 使用 Buildozer master（固定 commit）、Cython 3.0.12 與固定
 python-for-android commit。Buildozer 1.6 的 `cython<3` 限制與目前 p4a 的
 Python 3.14 不相容。
+Gradle 需要 Java 17；CI 透過 `JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64`
+避免 runner 預設的 Java 11 被選中。
 
 KivyMD 1.1.1 的部分元件與新版 API 不同，例如按鈕沒有 `radius` 屬性、對話框
 圓角需要四個值。修改 UI 時請先用桌面測試環境實際建構元件。
