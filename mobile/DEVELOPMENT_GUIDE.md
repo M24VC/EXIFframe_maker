@@ -97,8 +97,11 @@ python tools/make_assets.py
 
 ### 建置卡在 Android SDK
 
-第一次 Buildozer 建置會下載 SDK/NDK，通常需要 20 分鐘以上。GitHub Actions
-會快取 `~/.buildozer` 與 `mobile/.buildozer`，後續會快很多。
+第一次 Buildozer 建置會下載 SDK/NDK，通常需要 20 分鐘以上。Buildozer 1.6
+目前會誤選 preview 版 `build-tools;38.0.0rc2`，因此專案先以
+`tools/prepare_android_sdk.sh` 安裝穩定的 API 34 工具，並在 spec 設定
+`android.skip_update = True`。本機與 CI 都必須在 Buildozer 前執行此腳本。
+GitHub Actions 會快取 `~/.buildozer` 與 `mobile/.buildozer`，後續會快很多。
 
 ### 套件安裝後沒有照片
 

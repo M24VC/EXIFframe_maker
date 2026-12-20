@@ -40,6 +40,7 @@ sudo apt install -y git zip unzip openjdk-17-jdk autoconf automake libtool \
   cmake libffi-dev libssl-dev python3-pip
 python3 -m pip install buildozer cython
 cd /mnt/d/AI/EXIFframe_maker/mobile
+bash tools/prepare_android_sdk.sh
 buildozer -v android debug
 ```
 

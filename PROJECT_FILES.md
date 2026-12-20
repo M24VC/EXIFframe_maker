@@ -24,6 +24,7 @@
 - `mobile/assets/fonts/` - Saira and Noto Sans TC fonts
 - `mobile/tests/` - desktop-runnable rendering tests
 - `mobile/tools/make_assets.py` - regenerates icon and splash screen
+- `mobile/tools/prepare_android_sdk.sh` - installs stable Android API 34 tools
 - `mobile/README.md` - mobile usage and build documentation
 
 ## Automation

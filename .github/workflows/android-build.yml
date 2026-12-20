@@ -42,6 +42,11 @@ jobs:
           python -m pip install --upgrade pip setuptools wheel
           python -m pip install buildozer cython
 
+      - name: Prepare Android SDK
+        run: bash mobile/tools/prepare_android_sdk.sh
+        env:
+          ANDROID_SDK_ROOT: ${{ runner.home }}/.buildozer/android/platform/android-sdk
+
       - name: Cache Buildozer global state
         uses: actions/cache@v4
         with:

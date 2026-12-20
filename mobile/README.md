@@ -69,6 +69,7 @@ route on Windows.
 ```bash
 cd mobile
 python -m pip install buildozer cython
+bash tools/prepare_android_sdk.sh
 buildozer -v android debug
 ```
 
