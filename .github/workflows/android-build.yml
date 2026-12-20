@@ -68,4 +68,3 @@ jobs:
           path: mobile/bin/*.apk
           if-no-files-found: error
           retention-days: 30
-

@@ -4,7 +4,7 @@ set -euo pipefail
 # Buildozer 1.6 currently selects the newest preview build-tools (38.0.0rc2)
 # and then fails because its bundled sdkmanager cannot install that package.
 # Install the stable API 34 tools first, then let buildozer.spec skip SDK updates.
-SDK_ROOT="${ANDROID_SDK_ROOT:-$HOME/.buildozer/android/platform/android-sdk}"
+SDK_ROOT="${BUILDOZER_ANDROID_SDK_ROOT:-$HOME/.buildozer/android/platform/android-sdk}"
 SDKMANAGER="$SDK_ROOT/tools/bin/sdkmanager"
 TOOLS_URL="https://dl.google.com/android/repository/commandlinetools-linux-6514223_latest.zip"
 
