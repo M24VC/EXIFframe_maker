@@ -48,7 +48,7 @@
 ## 下一步
 
 1. 下載 Actions 產生的 debug APK。
-2. 在 Android 10 以上與 Android 6–9 各找一台實機測試。
+2. 在 Android 10 以上與 Android 7–9 各找一台 64 位元實機測試。
 3. 驗證照片權限、相簿輸出、大量照片與不同廠牌 EXIF。
 4. 若要上架，建立 release keystore、簽署 release build，並依商店要求設定
    target SDK 與隱私聲明。

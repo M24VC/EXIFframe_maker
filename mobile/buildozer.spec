@@ -23,7 +23,8 @@ android.presplash_color = #F8F5ED
 permissions = READ_EXTERNAL_STORAGE,WRITE_EXTERNAL_STORAGE,READ_MEDIA_IMAGES
 
 android.api = 34
-android.minapi = 23
+android.minapi = 24
+android.ndk_api = 24
 android.archs = arm64-v8a
 android.accept_sdk_license = True
 android.skip_update = True

@@ -7,8 +7,8 @@
 3. 下載 **EXIF-Frame-Maker-Android** 建置產物。
 4. 解壓縮後安裝 `.apk`。
 
-Android 10 以上會把成品存到「圖片 / EXIFframe」。第一次使用時，系統可能
-會詢問照片權限。
+APK 目前支援 Android 7.0 以上、64 位元 `arm64-v8a` 裝置。Android 10
+以上會把成品存到「圖片 / EXIFframe」。第一次使用時，系統可能會詢問照片權限。
 
 ## 在 Windows 測試介面
 

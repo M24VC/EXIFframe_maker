@@ -91,11 +91,13 @@ The APK is written to `mobile/bin/`.
 
 ## Platform notes
 
-- Android 6.0/API 23 or newer on a 64-bit `arm64-v8a` device is required.
+- Android 7.0/API 24 or newer on a 64-bit `arm64-v8a` device is required.
 - Android 10+ uses MediaStore; older Android versions use external storage with
   the legacy permissions declared in `buildozer.spec`.
 - The CI artifact targets `arm64-v8a` only. This is required by current Android
   distribution rules and avoids Python 3.14 issues on the deprecated 32-bit build.
+- API 24 is the minimum needed by the current python-for-android Python 3.14
+  recipe (`preadv`/`pwritev` declarations).
 - iOS packaging is not produced by this repository's CI. Kivy may support it,
   but it still needs a macOS/Xcode build and device verification.
 - Photos with no readable EXIF values still render and show
