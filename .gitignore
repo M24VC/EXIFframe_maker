@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.log
+.venv/
+.env
+.DS_Store
+Thumbs.db
+
+# Mobile development and build output
+mobile/.idea/
+mobile/.buildozer/
+mobile/bin/
+mobile/assets/preview_*.jpg
+*.apk
+*.aab

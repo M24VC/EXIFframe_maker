@@ -1,59 +1,91 @@
-# EXIFframe_maker
+# EXIF Frame Maker
 
-## How to Use
+Turn camera EXIF data into a clean, shareable photo frame.
 
-Screenshot:
+## Desktop version (Windows)
 
-![img](https://github.com/7ryo/EXIFframe_maker/blob/main/screenshot.png?raw=true)
+![Desktop screenshot](screenshot.png)
 
-1. Click "Browse Image" to import images.
-2. The images will be shown in the list.
-   First image on the list is the preview.
-3. If you want to remove images from the list, choose images by clicking on the paths.
-   (You can choose multiple images. The background will turn into gray.)
-4. You can change logo from the combobox.
-5. Browse your output folder, or it will create an "output" folder in the same directory.
-6. You can change the suffix of the output images.
-7. Run the program.
+1. Click **Browse Image** and select one or more photos.
+2. Choose a camera-brand logo.
+3. Select an output folder and filename suffix.
+4. Click **Run** to create the framed photos.
 
-## Tips
-### Customize logos
-You can customize logos by adding or removing png images inside the "logo" folder.
+The standalone Windows build is available as `EXIFFrame.exe`. To rebuild it:
 
-## Install
-Download this project an unzip it.
-Run the exe file.
+```bash
+pip install -r requirements.txt
+pyinstaller build.spec
+```
+
+## Mobile version (Android)
+
+![Mobile app icon](mobile/assets/icon.png)
+
+The mobile app is a Kivy/KivyMD implementation with the same visual idea and a
+new pure-Pillow rendering core:
+
+- Live framed preview.
+- Batch selection and configurable filename suffix.
+- Ten bundled camera-brand logos.
+- Traditional Chinese, English, and Simplified Chinese UI.
+- Android gallery export to `Pictures/EXIFframe`.
+- Background processing and progress feedback.
+- Max 4096 px long edge for predictable phone memory usage.
+
+See [`mobile/README.md`](mobile/README.md) for installation, testing, and APK
+instructions.
+
+### Get the Android APK
+
+Open the **Actions** tab and select the latest **Android APK** workflow run. The
+debug APK is published as the `EXIF-Frame-Maker-Android` artifact. CI builds it
+with Buildozer whenever files under `mobile/` change.
+
+### Test the mobile rendering core
+
+```bash
+pip install -r mobile/requirements-dev.txt
+python -m pytest -q mobile/tests
+```
+
+## Project layout
+
+| Path | Purpose |
+|---|---|
+| `mainApp.py`, `EXIFframe.py` | Desktop CustomTkinter UI and core |
+| `mobile/` | Android/Kivy mobile app |
+| `logo/` | Desktop and mobile camera logos |
+| `Saira_Semi_Condensed/` | Frame typography |
+| `mobile/assets/fonts/` | Mobile UI/frame fonts and licenses |
+| `.github/workflows/` | Core tests and Android APK automation |
 
 ## Changelog
 
-### Recent Updates
-- **Bug Fixes**: Fixed resource leak in EXIF data reading (pyexiv2.Image not properly closed)
-- **Bug Fixes**: Added error handling for image processing and EXIF data extraction
-- **Bug Fixes**: Fixed path handling for cross-platform compatibility (Windows/Linux)
-- **Bug Fixes**: Fixed preview image screen ratio and canvas size (canvas: 600x400)
-- **Bug Fixes**: Fixed preview image not displaying (Tk/Tkinter instance conflict resolved)
-- **Bug Fixes**: Fixed customtkinter CTkEntry configuration error
-- **Bug Fixes**: Fixed output directory path normalization
-- **Bug Fixes**: Added automatic output directory creation
-- **UI Improvement**: Empty EXIF values now display as blank instead of "N/A"
-- **Code Cleanup**: Removed all debug print statements and unused code
-- **New Feature**: Added multi-language support (繁體中文, English, 简体中文)
-  - Language selector in the UI
-  - Easy switching between supported languages
-- **Project**: Added requirements.txt for dependency management
-- **Build**: Added build.spec and build.bat for compiling new executable
+### 2026-12-20 - Mobile completion
 
-## Build Instructions
+- Replaced the unfinished mobile proof of concept with a working KivyMD flow.
+- Added a testable, pure-Pillow EXIF renderer shared by preview and export.
+- Added Android MediaStore gallery saving and modern permission handling.
+- Bundled logos, fonts, icon, splash screen, and three-language UI.
+- Fixed output suffix handling, folder selection, preview, and batch processing.
+- Added five rendering tests and an automated Android APK workflow.
 
-To create a new executable after code changes:
+### 2026-03-01 - Desktop update
 
-1. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+- Added Traditional Chinese, English, and Simplified Chinese UI.
+- Fixed EXIF reader resource leaks and cross-platform path handling.
+- Improved preview sizing and error handling.
+- Added a reproducible PyInstaller build.
 
-2. Run the build script:
-   - Windows: Double-click `build.bat`
-   - Or run: `pyinstaller build.spec`
+## Customize desktop logos
 
-3. The new executable will be created as `EXIFFrame.exe` in the root directory
+Add or remove PNG files in `logo/`. The filename without `.png` appears in the
+desktop logo selector. Mobile logos are bundled from `mobile/assets/logo/`; copy
+a new logo there and rebuild the APK to include it.
+
+## Requirements
+
+- Desktop: Windows 10/11; Python 3.10 when building from source.
+- Mobile development: Python 3.10, Kivy 2.3, KivyMD 1.1.1.
+- Android packaging: Buildozer on Linux/WSL2, or the included GitHub workflow.

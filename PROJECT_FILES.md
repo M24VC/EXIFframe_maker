@@ -1,64 +1,54 @@
-# EXIFframe_maker - Project Files
+# EXIF Frame Maker - Project Files
 
-## Executable
-- `EXIFFrame.exe` (28 MB) - Standalone Windows executable
+## Desktop (Windows)
 
-## Source Code
-- `mainApp.py` (14 KB) - Main application UI
-- `EXIFframe.py` (7.7 KB) - EXIF processing and watermark generation
-- `nikon_lens.py` (42 KB) - Nikon lens database
-- `lang.py` (1.4 KB) - Multi-language support
+- `EXIFFrame.exe` - standalone Windows executable
+- `mainApp.py` - CustomTkinter UI
+- `EXIFframe.py` - desktop EXIF and watermark pipeline
+- `nikon_lens.py` - Nikon lens database
+- `lang.py` - desktop translations
+- `logo/` - camera-brand logos
+- `Saira_Semi_Condensed/` - frame typography
+- `build.spec`, `build.bat` - PyInstaller configuration
+- `requirements.txt` - desktop dependencies
 
-## Configuration
-- `build.spec` - PyInstaller build configuration
-- `build.bat` - Windows build script
-- `requirements.txt` - Python dependencies
+## Mobile (Android)
+
+- `mobile/main.py` - KivyMD interface
+- `mobile/exif_frame.py` - pure-Pillow renderer and EXIF parser
+- `mobile/android_gallery.py` - MediaStore/legacy gallery export
+- `mobile/buildozer.spec` - Android package configuration
+- `mobile/assets/icon.png` - app icon
+- `mobile/assets/presplash.png` - launch screen
+- `mobile/assets/logo/` - logos bundled into the APK
+- `mobile/assets/fonts/` - Saira and Noto Sans TC fonts
+- `mobile/tests/` - desktop-runnable rendering tests
+- `mobile/tools/make_assets.py` - regenerates icon and splash screen
+- `mobile/README.md` - mobile usage and build documentation
+
+## Automation
+
+- `.github/workflows/android-build.yml` - Buildozer debug APK artifact
+- `.github/workflows/mobile-core-tests.yml` - Pillow rendering tests
 
 ## Documentation
-- `README.md` - User manual and changelog
-- `REFACTORING.md` - Code refactoring summary
-- `BUILD_REPORT.md` - Build report
 
-## Resources
-- `logo/` - Camera brand logos (10 PNG files)
-- `Saira_Semi_Condensed/` - Font files for watermark text
+- `README.md` - project overview and changelog
+- `MOBILE_VERSION.md` - mobile completion summary
+- `mobile/QUICKSTART.md` - short setup guide
+- `mobile/DEVELOPMENT_GUIDE.md` - architecture and troubleshooting
+- `BUILD_REPORT.md` - desktop executable build report
+- `REFACTORING.md` - desktop refactoring notes
 
-## Project Structure
-```
-EXIFframe_maker/
-├── EXIFFrame.exe          # Main executable
-├── mainApp.py              # UI code
-├── EXIFframe.py           # Core logic
-├── nikon_lens.py          # Lens database
-├── lang.py                # Language support
-├── build.spec             # Build config
-├── build.bat              # Build script
-├── requirements.txt        # Dependencies
-├── README.md              # Documentation
-├── REFACTORING.md         # Refactoring notes
-├── BUILD_REPORT.md        # Build report
-├── logo/                  # Logo images
-│   ├── Canon_red.png
-│   ├── Nikon_yellow.png
-│   ├── FUJIFILM.png
-│   ├── SONY.png
-│   ├── Leica_black.png
-│   ├── Leica_red.png
-│   ├── Leica_text.png
-│   ├── HASSELBLAD_H.png
-│   ├── NXstudio.png
-│   └── lumix.png
-└── Saira_Semi_Condensed/   # Font family
-    ├── SairaSemiCondensed-Regular.ttf
-    ├── SairaSemiCondensed-Bold.ttf
-    └── Other font weights...
-```
+## Distribution
 
-## Distribution Package
-To distribute, create a ZIP file containing:
-1. EXIFFrame.exe
-2. README.md
-3. logo/ folder
-4. Saira_Semi_Condensed/ folder
+### Windows
 
-Users only need these files to run the application.
+Distribute `EXIFFrame.exe`, `README.md`, `logo/`, and
+`Saira_Semi_Condensed/`.
+
+### Android
+
+Use the `EXIF-Frame-Maker-Android` artifact from the latest successful
+**Android APK** GitHub Actions run. The artifact is a debug APK for testing, not
+a store-signed release.
